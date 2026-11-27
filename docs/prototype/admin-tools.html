@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+<title>工具与 MCP 管理 · 后台管理</title>
+<link rel=stylesheet href=assets/style.css>
+</head>
+<body data-page=admin-tools>
+<div class=app>
+  <aside class=sidebar>
+    <div class=logo><div class=mark>🛡️</div><div class=name>小智后台管理<small>Admin Console</small></div></div>
+    <nav class=nav>
+      <div class=group>管理端导航</div>
+      <a href=admin-dashboard.html data-page=admin-dashboard><span class=icon>📊</span>数据看板</a>
+      <a href=admin-users.html data-page=admin-users><span class=icon>👥</span>用户管理</a>
+      <a href=admin-tools.html data-page=admin-tools><span class=icon>🔧</span>工具与 MCP</a>
+      <a href=admin-logs.html data-page=admin-logs><span class=icon>📋</span>日志审计</a>
+      <div class=group>其他</div>
+      <a href=user-chat.html data-page=chat><span class=icon>💬</span>返回前台</a>
+      <a href=index.html data-page=index><span class=icon>🏠</span>原型总览</a>
+    </nav>
+    <div class=foot>原型设计 · 智行小组<br>第二次团队作业</div>
+  </aside>
+
+  <div class=main>
+    <div class=topbar>
+      <div class=title>工具与 MCP 管理</div>
+      <div class=right><button class='btn btn-primary btn-sm' data-demo='原型演示：打开接入 MCP 服务器向导'>＋ 接入 MCP 服务器</button><div class=avatar>A</div></div>
+    </div>
+    <div class=content>
+      <div class=card>
+        <div class=card-head><h3>内置工具列表（MCP 工具服务器 · life-assistant）</h3><span class='badge badge-success'>在线 · 11 个工具</span></div>
+        <div class='card-body np'>
+          <table class=table>
+            <tr><th>工具名</th><th>说明</th><th>参数 Schema</th><th>调用方式</th><th>状态</th><th>操作</th></tr>
+            <tr><td>get_weather</td><td>查询城市实时天气</td><td>{ city: string }</td><td><span class='badge badge-info'>MCP</span></td><td><span class='badge badge-success'>启用</span></td><td><button class='btn btn-ghost btn-sm'>停用</button></td></tr>
+            <tr><td>get_forecast</td><td>未来几天天气预报</td><td>{ city, days }</td><td><span class='badge badge-info'>MCP</span></td><td><span class='badge badge-success'>启用</span></td><td><button class='btn btn-ghost btn-sm'>停用</button></td></tr>
+            <tr><td>get_travel_advice</td><td>生成出行建议</td><td>{ city, days }</td><td><span class='badge badge-info'>MCP</span></td><td><span class='badge badge-success'>启用</span></td><td><button class='btn btn-ghost btn-sm'>停用</button></td></tr>
+            <tr><td>todo_add / list / done</td><td>待办清单管理</td><td>{ title, due } 等</td><td><span class='badge badge-info'>MCP</span></td><td><span class='badge badge-success'>启用</span></td><td><button class='btn btn-ghost btn-sm'>停用</button></td></tr>
+            <tr><td>calculate</td><td>安全计算表达式</td><td>{ expression }</td><td><span class='badge badge-gray'>内置直调</span></td><td><span class='badge badge-success'>启用</span></td><td><button class='btn btn-ghost btn-sm'>停用</button></td></tr>
+            <tr><td>save_note / read_note</td><td>笔记存取</td><td>{ title, content }</td><td><span class='badge badge-gray'>内置直调</span></td><td><span class='badge badge-success'>启用</span></td><td><button class='btn btn-ghost btn-sm'>停用</button></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class='card mt'>
+        <div class=card-head><h3>MCP 服务器接入配置</h3></div>
+        <div class=card-body>
+          <div class=grid-2>
+            <div class=field><label>服务器名称</label><input value='life-assistant'></div>
+            <div class=field><label>传输方式</label><select><option>stdio（子进程）</option><option>SSE</option><option>Streamable HTTP</option></select></div>
+            <div class=field><label>启动命令</label><input value='python mcp_server.py'></div>
+            <div class=field><label>版本</label><input value='1.0.0'></div>
+          </div>
+          <div class=toolbar>
+            <button class='btn btn-primary btn-sm' data-demo='原型演示：配置已保存，并测试连接成功'>保存并测试连接</button>
+            <button class='btn btn-ghost btn-sm' data-demo='原型演示：重新加载工具列表'>重新加载工具</button>
+          </div>
+        </div>
+      </div>
+
+      <div class='card mt'>
+        <div class=card-head><h3>交互规则说明</h3></div>
+        <div class=card-body>
+          <p class='small muted'>1. 内置工具与 MCP 工具统一注册在 tool_config 表，智能体启动时经 MCP 客户端拉取；</p>
+          <p class='small muted'>2. 管理员可停用高风险工具，停用后智能体不再向模型暴露该工具的 Schema；</p>
+          <p class='small muted'>3. 外部 MCP 服务器接入后，其工具同样进入 ToolRegistry 统一调度。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id=toast></div>
+<script src=assets/app.js></script>
+</body>
+</html>

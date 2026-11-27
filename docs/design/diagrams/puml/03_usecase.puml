@@ -1,0 +1,61 @@
+@startuml
+left to right direction
+skinparam defaultFontName "Microsoft YaHei"
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #F4F8FF
+  BorderColor #3D6FB4
+}
+title 小智平台系统用例图
+
+actor "游客" as V
+actor "注册用户" as U
+actor "管理员" as A
+actor "OpenAI 大模型服务" as OAI
+actor "wttr.in 天气服务" as WTT
+actor "MCP 工具服务器" as MCP
+
+package "前台应用（用户端）" {
+  usecase "注册账号" as UC1
+  usecase "登录 / 找回密码" as UC2
+  usecase "AI 智能对话" as UC3
+  usecase "查询天气" as UC4
+  usecase "生成出行计划" as UC5
+  usecase "待办管理" as UC6
+  usecase "笔记管理" as UC7
+  usecase "查看历史会话" as UC8
+  usecase "个人资料维护" as UC9
+}
+
+package "后台管理（管理端）" {
+  usecase "管理员登录" as UC10
+  usecase "用户管理" as UC11
+  usecase "工具与 MCP 配置管理" as UC12
+  usecase "对话与调用日志查询" as UC13
+  usecase "数据统计看板" as UC14
+  usecase "操作日志审计" as UC15
+}
+
+V --> UC1
+V --> UC2
+U --> UC3
+U --> UC4
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+U --> UC9
+A --> UC10
+A --> UC11
+A --> UC12
+A --> UC13
+A --> UC14
+A --> UC15
+
+UC3 ..> OAI : <<include>> 大模型推理
+UC4 ..> WTT : <<include>> 天气数据
+UC5 ..> WTT : <<include>> 天气数据
+UC5 ..> OAI : <<extend>> 生成自然语言计划
+UC12 ..> MCP : <<include>> 注册工具
+UC3 ..> MCP : <<include>> 工具调用
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+title 活动图：用户待办管理业务流程
+|用户|
+start
+:进入待办管理页;
+:查看待办列表;
+if (选择操作?) then (新增)
+  :填写标题、截止日期、优先级;
+  |小智平台|
+  :参数校验;
+  if (参数合法?) then (是)
+    :TodoService.add() 写入 todo_item;
+  else (否)
+    :提示校验错误;
+  endif
+elseif (完成标记?) then (完成)
+  :点击“完成”按钮;
+  |小智平台|
+  :TodoService.done() 更新状态=已完成;
+else (编辑 / 删除)
+  :修改内容或点击删除;
+  |小智平台|
+  :更新记录或逻辑删除;
+endif
+:刷新待办列表;
+if (是否继续操作?) then (是)
+  :返回查看列表;
+else (否)
+  :结束;
+  stop
+endif
+@enduml

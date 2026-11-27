@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+<title>日志审计 · 后台管理</title>
+<link rel=stylesheet href=assets/style.css>
+</head>
+<body data-page=admin-logs>
+<div class=app>
+  <aside class=sidebar>
+    <div class=logo><div class=mark>🛡️</div><div class=name>小智后台管理<small>Admin Console</small></div></div>
+    <nav class=nav>
+      <div class=group>管理端导航</div>
+      <a href=admin-dashboard.html data-page=admin-dashboard><span class=icon>📊</span>数据看板</a>
+      <a href=admin-users.html data-page=admin-users><span class=icon>👥</span>用户管理</a>
+      <a href=admin-tools.html data-page=admin-tools><span class=icon>🔧</span>工具与 MCP</a>
+      <a href=admin-logs.html data-page=admin-logs><span class=icon>📋</span>日志审计</a>
+      <div class=group>其他</div>
+      <a href=user-chat.html data-page=chat><span class=icon>💬</span>返回前台</a>
+      <a href=index.html data-page=index><span class=icon>🏠</span>原型总览</a>
+    </nav>
+    <div class=foot>原型设计 · 智行小组<br>第二次团队作业</div>
+  </aside>
+
+  <div class=main>
+    <div class=topbar>
+      <div class=title>日志审计</div>
+      <div class=right>
+        <select class='btn btn-ghost btn-sm' data-demo='原型演示：切换日志类型'><option>工具调用日志</option><option>对话记录</option><option>操作日志</option></select>
+        <button class='btn btn-primary btn-sm' data-demo='原型演示：导出日志'>导出</button>
+        <div class=avatar>A</div>
+      </div>
+    </div>
+    <div class=content>
+      <div class=card>
+        <div class=card-head><h3>工具调用日志（tool_call_log）</h3>
+          <div class=toolbar>
+            <input class='btn btn-ghost btn-sm' placeholder='工具名 / 用户 ID' data-demo='原型演示：按条件过滤日志'>
+            <select class='btn btn-ghost btn-sm' data-demo='原型演示：按状态筛选'><option>全部状态</option><option>成功</option><option>失败</option></select>
+          </div>
+        </div>
+        <div class='card-body np'>
+          <table class=table>
+            <tr><th>日志 ID</th><th>时间</th><th>用户</th><th>工具</th><th>参数</th><th>耗时</th><th>状态</th><th>操作</th></tr>
+            <tr><td>8821</td><td>11-27 14:43:57</td><td>zhixing2026</td><td>get_weather</td><td>{city:杭州}</td><td>320ms</td><td><span class='badge badge-success'>成功</span></td><td><button class='btn btn-ghost btn-sm'>详情</button></td></tr>
+            <tr><td>8819</td><td>11-27 14:43:40</td><td>zhixing2026</td><td>todo_add</td><td>{title:复习}</td><td>45ms</td><td><span class='badge badge-success'>成功</span></td><td><button class='btn btn-ghost btn-sm'>详情</button></td></tr>
+            <tr><td>8812</td><td>11-27 13:58:02</td><td>alice_cs</td><td>get_travel_advice</td><td>{city:北京,days:2}</td><td>780ms</td><td><span class='badge badge-success'>成功</span></td><td><button class='btn btn-ghost btn-sm'>详情</button></td></tr>
+            <tr><td>8804</td><td>11-27 12:31:19</td><td>bob_ai</td><td>get_weather</td><td>{city:广州}</td><td>—</td><td><span class='badge badge-danger'>失败</span></td><td><button class='btn btn-ghost btn-sm'>详情</button></td></tr>
+            <tr><td>8796</td><td>11-27 11:05:44</td><td>carol_dev</td><td>calculate</td><td>{expr:356*24+1000}</td><td>12ms</td><td><span class='badge badge-success'>成功</span></td><td><button class='btn btn-ghost btn-sm'>详情</button></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class='card mt'>
+        <div class=card-head><h3>日志详情（点击“详情”查看）</h3></div>
+        <div class=card-body>
+          <div class=grid-2>
+            <div>
+              <p class='small muted'>请求参数（JSON）</p>
+              <pre class='card mt' style='padding:12px;font-size:12.5px;background:#F7F8FC'>{"city": "杭州"}</pre>
+            </div>
+            <div>
+              <p class='small muted'>返回结果</p>
+              <pre class='card mt' style='padding:12px;font-size:12.5px;background:#F7F8FC'>杭州 当前天气：Sunny，气温 20℃（体感 19℃），湿度 42%，风速 5 km/h。</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id=toast></div>
+<script src=assets/app.js></script>
+</body>
+</html>

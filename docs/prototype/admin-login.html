@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+<title>管理员登录 · 小智智能生活助理平台</title>
+<link rel=stylesheet href=assets/style.css>
+</head>
+<body>
+<div class=auth-wrap>
+  <div class=auth-card>
+    <div class=brand><div class=mark>🛡️</div><div><h1>后台管理登录</h1><div class=sub>小智智能生活助理平台 · 管理端</div></div></div>
+    <div class=field><label>管理员账号</label><input value=admin placeholder='请输入管理员账号'></div>
+    <div class=field><label>密码</label><input type=password value=123456 placeholder='请输入密码'></div>
+    <button class='btn btn-primary' id=admin-submit style='width:100%;justify-content:center;padding:12px'>登 录</button>
+    <div class=auth-links>
+      <span class=muted>RBAC 角色权限校验（超级管理员 / 运营）</span>
+      <a href=index.html class=muted>返回原型总览</a>
+    </div>
+  </div>
+</div>
+<div id=toast></div>
+<script src=assets/app.js></script>
+</body>
+</html>

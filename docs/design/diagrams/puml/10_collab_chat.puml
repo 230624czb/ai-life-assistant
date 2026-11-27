@@ -1,0 +1,31 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam objectBorderColor #3D6FB4
+skinparam objectBackgroundColor #F4F8FF
+title 协作图（UML 通信图）：AI 对话中对象间的协作与消息传递
+object ":ChatController" as ctrl
+object ":ChatService" as svc
+object ":AgentCore" as core
+object ":OpenAIBackend" as llm
+object ":MCPToolBridge" as bridge
+object ":MCP工具服务器" as mcp
+object ":天气工具WeatherTool" as tool
+object ":MySQL(ai_message/tool_call_log)" as db
+
+ctrl --> svc : 1: chat(userId, text)
+svc --> db : 2: 保存用户消息
+svc --> core : 3: achat(text)
+core --> llm : 4: think(text, tools, execute)
+llm --> core : 5: tool_calls[get_weather]
+core --> bridge : 6: call_tool("get_weather", args)
+bridge --> mcp : 7: JSON-RPC tools/call(stdio)
+mcp --> tool : 8: execute(args)
+tool --> mcp : 9: 天气结果
+mcp --> bridge : 10: 返回文本
+bridge --> core : 11: 工具执行结果
+core --> db : 12: 记录 tool_call_log
+core --> llm : 13: 回填 tool 消息继续推理
+llm --> core : 14: 最终回复
+core --> svc : 15: 回复文本
+svc --> db : 16: 保存助手消息
+@enduml

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+<title>用户管理 · 后台管理</title>
+<link rel=stylesheet href=assets/style.css>
+</head>
+<body data-page=admin-users>
+<div class=app>
+  <aside class=sidebar>
+    <div class=logo><div class=mark>🛡️</div><div class=name>小智后台管理<small>Admin Console</small></div></div>
+    <nav class=nav>
+      <div class=group>管理端导航</div>
+      <a href=admin-dashboard.html data-page=admin-dashboard><span class=icon>📊</span>数据看板</a>
+      <a href=admin-users.html data-page=admin-users><span class=icon>👥</span>用户管理</a>
+      <a href=admin-tools.html data-page=admin-tools><span class=icon>🔧</span>工具与 MCP</a>
+      <a href=admin-logs.html data-page=admin-logs><span class=icon>📋</span>日志审计</a>
+      <div class=group>其他</div>
+      <a href=user-chat.html data-page=chat><span class=icon>💬</span>返回前台</a>
+      <a href=index.html data-page=index><span class=icon>🏠</span>原型总览</a>
+    </nav>
+    <div class=foot>原型设计 · 智行小组<br>第二次团队作业</div>
+  </aside>
+
+  <div class=main>
+    <div class=topbar>
+      <div class=title>用户管理</div>
+      <div class=right><button class='btn btn-primary btn-sm' data-demo='原型演示：导出用户列表 CSV'>导出 CSV</button><div class=avatar>A</div></div>
+    </div>
+    <div class=content>
+      <div class=card>
+        <div class=card-head>
+          <h3>用户列表</h3>
+          <div class=toolbar>
+            <input class='btn btn-ghost btn-sm' placeholder='搜索用户名 / 邮箱' data-demo='原型演示：按关键词搜索'>
+            <select class='btn btn-ghost btn-sm' data-demo='原型演示：按状态筛选'><option>全部状态</option><option>正常</option><option>已禁用</option></select>
+          </div>
+        </div>
+        <div class='card-body np'>
+          <table class=table>
+            <tr><th>用户 ID</th><th>用户名</th><th>昵称</th><th>邮箱</th><th>注册时间</th><th>状态</th><th>操作</th></tr>
+            <tr><td>1001</td><td>zhixing2026</td><td>智行同学</td><td>zhixing@example.com</td><td>2026-10-01</td><td><span class='badge badge-success'>正常</span></td><td><button class='btn btn-ghost btn-sm'>详情</button> <button class='btn btn-danger btn-sm'>禁用</button></td></tr>
+            <tr><td>1002</td><td>alice_cs</td><td>Alice</td><td>alice@example.com</td><td>2026-10-05</td><td><span class='badge badge-success'>正常</span></td><td><button class='btn btn-ghost btn-sm'>详情</button> <button class='btn btn-danger btn-sm'>禁用</button></td></tr>
+            <tr><td>1003</td><td>bob_ai</td><td>Bob</td><td>bob@example.com</td><td>2026-10-12</td><td><span class='badge badge-danger'>已禁用</span></td><td><button class='btn btn-ghost btn-sm'>详情</button> <button class='btn btn-ghost btn-sm'>启用</button></td></tr>
+            <tr><td>1004</td><td>carol_dev</td><td>Carol</td><td>carol@example.com</td><td>2026-11-02</td><td><span class='badge badge-success'>正常</span></td><td><button class='btn btn-ghost btn-sm'>详情</button> <button class='btn btn-danger btn-sm'>禁用</button></td></tr>
+            <tr><td>1005</td><td>dave_test</td><td>Dave</td><td>dave@example.com</td><td>2026-11-18</td><td><span class='badge badge-warning'>未激活</span></td><td><button class='btn btn-ghost btn-sm'>详情</button> <button class='btn btn-danger btn-sm'>禁用</button></td></tr>
+          </table>
+          <div class='flex' style='justify-content:flex-end;padding:12px 16px'>
+            <span class='small muted'>共 1,286 条 · 第 1 / 258 页</span>
+          </div>
+        </div>
+      </div>
+
+      <div class='card mt'>
+        <div class=card-head><h3>用户详情（点击“详情”查看）</h3></div>
+        <div class=card-body>
+          <div class=grid-3>
+            <div class=stat-card><div class=label>用户名</div><div class=value style=font-size:16px>zhixing2026</div></div>
+            <div class=stat-card><div class=label>累计会话</div><div class=value>26</div></div>
+            <div class=stat-card><div class=label>最近活跃</div><div class=value style=font-size:16px>今天 14:43</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id=toast></div>
+<script src=assets/app.js></script>
+</body>
+</html>

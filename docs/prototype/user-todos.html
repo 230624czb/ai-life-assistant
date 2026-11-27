@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+<title>待办管理 · 小智智能生活助理平台</title>
+<link rel=stylesheet href=assets/style.css>
+</head>
+<body data-page=todos>
+<div class=app>
+    <aside class=sidebar>
+    <div class=logo><div class=mark>🤖</div><div class=name>小智生活助理<small>SmartLife Assistant</small></div></div>
+    <nav class=nav>
+      <div class=group>前台应用</div>
+      <a href=user-chat.html data-page=chat><span class=icon>💬</span>AI 智能对话</a>
+      <a href=user-todos.html data-page=todos><span class=icon>✅</span>待办管理</a>
+      <a href=user-notes.html data-page=notes><span class=icon>📝</span>笔记管理</a>
+      <a href=user-travel.html data-page=travel><span class=icon>✈️</span>出行规划</a>
+      <a href=user-profile.html data-page=profile><span class=icon>👤</span>个人中心</a>
+      <div class=group>管理后台</div>
+      <a href=admin-login.html data-page=admin-login><span class=icon>🔐</span>后台管理</a>
+      <div class=group>其他</div>
+      <a href=index.html data-page=index><span class=icon>🏠</span>原型总览</a>
+    </nav>
+    <div class=foot>原型设计 · 智行小组<br>第二次团队作业</div>
+  </aside>
+  <div class=main>
+    <div class=topbar>
+      <div class=title>待办管理</div>
+      <div class=right>
+        <span class='badge badge-info'>今日 2 项待完成</span>
+        <button class='btn btn-primary btn-sm' data-demo='原型演示：打开新增待办表单'>＋ 新增待办</button>
+        <div class=avatar>智</div>
+      </div>
+    </div>
+    <div class=content>
+      <div class=stat-grid>
+        <div class=stat-card><div class=label>全部待办</div><div class=value>8</div><div class='trend up'>本周新增 3 项</div></div>
+        <div class=stat-card><div class=label>已完成</div><div class=value>5</div><div class='trend up'>完成率 62.5%</div></div>
+        <div class=stat-card><div class=label>进行中</div><div class=value>3</div><div class='trend down'>其中 1 项即将到期</div></div>
+        <div class=stat-card><div class=label>AI 创建</div><div class=value>4</div><div class='trend up'>对话中自动记录</div></div>
+      </div>
+
+      <div class='card mt'>
+        <div class=card-head>
+          <h3>待办清单</h3>
+          <div class=toolbar>
+            <select class='btn btn-ghost btn-sm' data-demo='原型演示：按状态筛选'><option>全部状态</option><option>进行中</option><option>已完成</option></select>
+            <select class='btn btn-ghost btn-sm' data-demo='原型演示：按优先级筛选'><option>全部优先级</option><option>高</option><option>中</option><option>低</option></select>
+          </div>
+        </div>
+        <div class='card-body np'>
+          <div class=list-item><div class=check></div><div class=title>完成《AI 智能体》课程作业</div><span class='badge badge-danger'>高</span><span class='small muted'>截止 今天 23:59</span><span class='badge badge-info'>AI 创建</span></div>
+          <div class=list-item><div class=check></div><div class=title>周六和同学去爬山，记得带水</div><span class='badge badge-warning'>中</span><span class='small muted'>截止 11-28</span></div>
+          <div class=list-item done><div class=check></div><div class=title>阅读《软件工程》第 3 章</div><span class='badge badge-gray'>低</span><span class='small muted'>11-26 完成</span></div>
+          <div class=list-item done><div class=check></div><div class=title>提交系统设计说明书初稿</div><span class='badge badge-gray'>高</span><span class='small muted'>11-25 完成</span></div>
+          <div class=list-item><div class=check></div><div class=title>晚上 8 点复习《软件工程》第三章</div><span class='badge badge-warning'>中</span><span class='small muted'>截止 今天 20:00</span><span class='badge badge-info'>AI 创建</span></div>
+        </div>
+      </div>
+
+      <div class='card mt'>
+        <div class=card-head><h3>交互规则说明</h3></div>
+        <div class=card-body>
+          <p class='small muted'>1. 点击待办左侧圆圈可在“完成 / 未完成”之间切换（带划线效果）；</p>
+          <p class='small muted'>2. 在 AI 对话中说“添加待办：xxx”，小智会自动调用 todo_add 工具写入清单；</p>
+          <p class='small muted'>3. 待办数据持久化到本地 JSON（正式版为 MySQL todo_item 表）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id=toast></div>
+<script src=assets/app.js></script>
+</body>
+</html>

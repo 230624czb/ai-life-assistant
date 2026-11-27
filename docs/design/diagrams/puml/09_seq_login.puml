@@ -1,0 +1,37 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+title 时序图：用户注册与登录（JWT 认证）流程
+actor 用户 as User
+participant "LoginPage\n(Vue 前端)" as Page
+participant "AuthController" as Ctrl
+participant "AuthService" as Svc
+participant "UserRepository" as Repo
+database "MySQL" as DB
+database "Redis" as RDS
+
+User -> Page : 输入账号密码，点击登录
+Page -> Ctrl : POST /api/auth/login
+Ctrl -> Svc : login(dto)
+Svc -> Repo : findByUsername(username)
+Repo -> DB : SELECT * FROM sys_user WHERE username=?
+DB --> Repo : 用户记录 / 空
+alt 用户不存在
+  Repo --> Svc : null
+  Svc --> Ctrl : 错误码 1002“用户不存在”
+  Ctrl --> Page : 401 响应
+  Page --> User : 提示错误
+else 用户存在
+  Svc -> Svc : bcrypt 校验密码
+  alt 密码错误
+    Svc --> Ctrl : 错误码 1003“密码错误”
+    Ctrl --> Page : 401 响应
+  else 校验通过
+    Svc -> Svc : 签发 JWT（含 userId、角色）
+    Svc -> RDS : 写入登录态缓存（token）
+    Svc --> Ctrl : 返回 token 与用户信息
+    Ctrl --> Page : 200 响应
+    Page -> Page : 存储 token，跳转对话页
+    Page --> User : 登录成功
+  end
+end
+@enduml

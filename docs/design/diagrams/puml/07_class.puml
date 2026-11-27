@@ -1,0 +1,143 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+title 系统核心类图（领域实体 / 智能体核心 / 应用服务）
+
+package "领域实体" {
+  class User {
+    - userId: Long
+    - username: String
+    - passwordHash: String
+    - nickname: String
+    - status: Byte
+  }
+  class Conversation {
+    - conversationId: Long
+    - userId: Long
+    - title: String
+    - model: String
+  }
+  class Message {
+    - messageId: Long
+    - conversationId: Long
+    - role: String
+    - content: String
+    - toolCallsJson: String
+  }
+  class ToolCallLog {
+    - logId: Long
+    - messageId: Long
+    - toolName: String
+    - requestParams: String
+    - status: Byte
+    - durationMs: Int
+  }
+  class TodoItem {
+    - todoId: Long
+    - userId: Long
+    - title: String
+    - dueDate: Date
+    - status: Byte
+  }
+  class Note {
+    - noteId: Long
+    - userId: Long
+    - title: String
+    - content: String
+  }
+  class TravelPlan {
+    - planId: Long
+    - userId: Long
+    - city: String
+    - days: Byte
+    - planContent: String
+  }
+  class ToolConfig {
+    - toolId: Long
+    - toolName: String
+    - endpointType: String
+    - paramsSchema: String
+    - enabled: Byte
+  }
+}
+
+package "智能体核心层" {
+  abstract class LLMBackend {
+    + {abstract} async think(text, tools, execute): String
+  }
+  class OpenAIBackend {
+    - client: AsyncOpenAI
+    - messages: List
+    - model: String
+  }
+  class OfflineBackend {
+    + decide(text): (ToolSpec, Dict)
+    + fallback(text): String
+  }
+  class AgentCore {
+    - backend: LLMBackend
+    - bridge: MCPToolBridge
+    + async achat(text): String
+    - async execute(name, args): String
+  }
+  class ToolRegistry {
+    - registry: Map<String, ToolSpec>
+    + get(name): ToolSpec
+    + list(): List
+  }
+  class MCPToolBridge {
+    - session: ClientSession
+    + async call_tool(name, args): String
+    + async list_tools(): List
+  }
+  interface Tool {
+    + execute(args): String
+  }
+  class WeatherTool
+  class TodoTool
+  class NoteTool
+  class TravelTool
+}
+
+package "应用服务层" {
+  class ChatService {
+    + async chat(userId, text): String
+    + async listHistory(userId): List
+  }
+  class TodoService {
+    + add(userId, title): TodoItem
+    + done(userId, todoId): TodoItem
+  }
+  class NoteService {
+    + save(userId, title, content): Note
+  }
+  class TravelService {
+    + makePlan(userId, city, days): TravelPlan
+  }
+  class AuthService {
+    + register(dto): User
+    + login(dto): String
+  }
+}
+
+LLMBackend <|-- OpenAIBackend
+LLMBackend <|-- OfflineBackend
+Tool <|.. WeatherTool
+Tool <|.. TodoTool
+Tool <|.. NoteTool
+Tool <|.. TravelTool
+AgentCore --> LLMBackend : 使用
+AgentCore --> MCPToolBridge : 使用
+AgentCore --> ToolRegistry : 使用
+ToolRegistry --> Tool : 注册/调度
+ChatService --> AgentCore : 调用
+ChatService --> Conversation : 管理
+ChatService --> Message : 管理
+ChatService --> ToolCallLog : 记录
+TodoService --> TodoItem : 管理
+NoteService --> Note : 管理
+TravelService --> TravelPlan : 管理
+AuthService --> User : 管理
+ChatService --> ToolRegistry : 查询
+@enduml

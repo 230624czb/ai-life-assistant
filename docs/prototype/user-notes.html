@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+<title>笔记管理 · 小智智能生活助理平台</title>
+<link rel=stylesheet href=assets/style.css>
+</head>
+<body data-page=notes>
+<div class=app>
+  <aside class=sidebar>
+    <div class=logo><div class=mark>🤖</div><div class=name>小智生活助理<small>SmartLife Assistant</small></div></div>
+    <nav class=nav>
+      <div class=group>前台应用</div>
+      <a href=user-chat.html data-page=chat><span class=icon>💬</span>AI 智能对话</a>
+      <a href=user-todos.html data-page=todos><span class=icon>✅</span>待办管理</a>
+      <a href=user-notes.html data-page=notes><span class=icon>📝</span>笔记管理</a>
+      <a href=user-travel.html data-page=travel><span class=icon>✈️</span>出行规划</a>
+      <a href=user-profile.html data-page=profile><span class=icon>👤</span>个人中心</a>
+      <div class=group>管理后台</div>
+      <a href=admin-login.html data-page=admin-login><span class=icon>🔐</span>后台管理</a>
+      <div class=group>其他</div>
+      <a href=index.html data-page=index><span class=icon>🏠</span>原型总览</a>
+    </nav>
+    <div class=foot>原型设计 · 智行小组<br>第二次团队作业</div>
+  </aside>
+
+  <div class=main>
+    <div class=topbar>
+      <div class=title>笔记管理</div>
+      <div class=right>
+        <button class='btn btn-ghost btn-sm' data-tab=edit>＋ 新建笔记</button>
+        <div class=avatar>智</div>
+      </div>
+    </div>
+    <div class=content>
+      <div class='grid-2' style='grid-template-columns:320px 1fr;align-items:start'>
+        <div>
+          <div class=card>
+            <div class=card-head><h3>笔记列表</h3></div>
+            <div class='card-body np'>
+              <div class=list-item><span class=icon>📘</span><div><div class=title>学习心得</div><div class='small muted'>今天 14:41 · 2 分钟前</div></div></div>
+              <div class=list-item><span class=icon>📗</span><div><div class=title>软件工程考点整理</div><div class='small muted'>11-25 · 1087 字</div></div></div>
+              <div class=list-item><span class=icon>📕</span><div><div class=title>MCP 学习笔记</div><div class='small muted'>11-23 · 640 字</div></div></div>
+              <div class=list-item><span class=icon>📙</span><div><div class=title>项目灵感清单</div><div class='small muted'>11-20 · 352 字</div></div></div>
+            </div>
+          </div>
+          <div class='card mt'>
+            <div class=card-head><h3>标签</h3></div>
+            <div class=card-body>
+              <span class='badge badge-info'>学习</span> <span class='badge badge-success'>MCP</span> <span class='badge badge-warning'>考试</span> <span class='badge badge-gray'>灵感</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class='card tab-pane' id=edit>
+            <div class=card-head><h3>新建笔记</h3><span class='badge badge-info'>Markdown 支持</span></div>
+            <div class=card-body>
+              <div class=field><label>标题</label><input value='学习心得'></div>
+              <div class=field><label>内容</label><textarea rows=10># 学习心得
+
+今天学会了用 MCP 给智能体加工具，收获很大：
+
+1. 工具实现与工具暴露解耦；
+2. 智能体通过 stdio 客户端调用 MCP 服务器；
+3. 没有 API Key 也能用离线意图识别兜底演示。</textarea></div>
+              <div class=toolbar>
+                <button class='btn btn-primary btn-sm' data-demo='原型演示：笔记已保存到 user_note 表'>保存笔记</button>
+                <button class='btn btn-ghost btn-sm' data-tab=view>取消</button>
+              </div>
+            </div>
+          </div>
+          <div class='card tab-pane' id=view style=display:block>
+            <div class=card-head><h3>学习心得</h3><div class=toolbar>
+              <button class='btn btn-ghost btn-sm' data-demo='原型演示：进入编辑模式'>编辑</button>
+              <button class='btn btn-danger btn-sm' data-demo='原型演示：笔记已删除'>删除</button>
+            </div></div>
+            <div class=card-body>
+              <p class='small muted'>今天 14:41 · 来自 AI 对话</p>
+              <h4 class=mt># 学习心得</h4>
+              <p class=mt>今天学会了用 MCP 给智能体加工具，收获很大：</p>
+              <p>1. 工具实现与工具暴露解耦；</p>
+              <p>2. 智能体通过 stdio 客户端调用 MCP 服务器；</p>
+              <p>3. 没有 API Key 也能用离线意图识别兜底演示。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id=toast></div>
+<script src=assets/app.js></script>
+</body>
+</html>

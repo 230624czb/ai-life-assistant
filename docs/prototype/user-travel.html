@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+<title>出行规划 · 小智智能生活助理平台</title>
+<link rel=stylesheet href=assets/style.css>
+</head>
+<body data-page=travel>
+<div class=app>
+  <aside class=sidebar>
+    <div class=logo><div class=mark>🤖</div><div class=name>小智生活助理<small>SmartLife Assistant</small></div></div>
+    <nav class=nav>
+      <div class=group>前台应用</div>
+      <a href=user-chat.html data-page=chat><span class=icon>💬</span>AI 智能对话</a>
+      <a href=user-todos.html data-page=todos><span class=icon>✅</span>待办管理</a>
+      <a href=user-notes.html data-page=notes><span class=icon>📝</span>笔记管理</a>
+      <a href=user-travel.html data-page=travel><span class=icon>✈️</span>出行规划</a>
+      <a href=user-profile.html data-page=profile><span class=icon>👤</span>个人中心</a>
+      <div class=group>管理后台</div>
+      <a href=admin-login.html data-page=admin-login><span class=icon>🔐</span>后台管理</a>
+      <div class=group>其他</div>
+      <a href=index.html data-page=index><span class=icon>🏠</span>原型总览</a>
+    </nav>
+    <div class=foot>原型设计 · 智行小组<br>第二次团队作业</div>
+  </aside>
+
+  <div class=main>
+    <div class=topbar>
+      <div class=title>出行规划</div>
+      <div class=right><span class='badge badge-info'>基于实时天气预报</span><div class=avatar>智</div></div>
+    </div>
+    <div class=content>
+      <div class='grid-2'>
+        <div class=card>
+          <div class=card-head><h3>规划参数</h3></div>
+          <div class=card-body>
+            <div class=field><label>目的地城市</label><input id=plan-city value='杭州' placeholder='如：北京、成都、三亚'></div>
+            <div class=field><label>游玩天数</label>
+              <select id=plan-days><option>1</option><option>2</option><option selected>3</option></select>
+            </div>
+            <div class=field><label>出发日期</label><input type=date value='2026-11-27'></div>
+            <button class='btn btn-primary' id=gen-plan style=width:100%;justify-content:center>生成出行计划</button>
+            <p class='small muted mt'>点击生成后，系统将调用 get_weather 工具查询目的地实时天气，并结合大模型生成行程安排与穿衣建议。</p>
+          </div>
+        </div>
+        <div id=plan-result style=display:none></div>
+      </div>
+
+      <div class='card mt'>
+        <div class=card-head><h3>我的历史计划</h3></div>
+        <div class='card-body np'>
+          <table class=table>
+            <tr><th>目的地</th><th>天数</th><th>生成时间</th><th>状态</th><th>操作</th></tr>
+            <tr><td>杭州</td><td>3 天</td><td>2026-11-27 14:43</td><td><span class='badge badge-success'>已完成</span></td><td><button class='btn btn-ghost btn-sm'>查看</button></td></tr>
+            <tr><td>北京</td><td>2 天</td><td>2026-11-20 19:12</td><td><span class='badge badge-success'>已完成</span></td><td><button class='btn btn-ghost btn-sm'>查看</button></td></tr>
+            <tr><td>成都</td><td>3 天</td><td>2026-11-15 10:02</td><td><span class='badge badge-gray'>已过期</span></td><td><button class='btn btn-ghost btn-sm'>查看</button></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id=toast></div>
+<script src=assets/app.js></script>
+</body>
+</html>

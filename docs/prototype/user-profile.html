@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+<title>个人中心 · 小智智能生活助理平台</title>
+<link rel=stylesheet href=assets/style.css>
+</head>
+<body data-page=profile>
+<div class=app>
+  <aside class=sidebar>
+    <div class=logo><div class=mark>🤖</div><div class=name>小智生活助理<small>SmartLife Assistant</small></div></div>
+    <nav class=nav>
+      <div class=group>前台应用</div>
+      <a href=user-chat.html data-page=chat><span class=icon>💬</span>AI 智能对话</a>
+      <a href=user-todos.html data-page=todos><span class=icon>✅</span>待办管理</a>
+      <a href=user-notes.html data-page=notes><span class=icon>📝</span>笔记管理</a>
+      <a href=user-travel.html data-page=travel><span class=icon>✈️</span>出行规划</a>
+      <a href=user-profile.html data-page=profile><span class=icon>👤</span>个人中心</a>
+      <div class=group>管理后台</div>
+      <a href=admin-login.html data-page=admin-login><span class=icon>🔐</span>后台管理</a>
+      <div class=group>其他</div>
+      <a href=index.html data-page=index><span class=icon>🏠</span>原型总览</a>
+    </nav>
+    <div class=foot>原型设计 · 智行小组<br>第二次团队作业</div>
+  </aside>
+
+  <div class=main>
+    <div class=topbar>
+      <div class=title>个人中心</div>
+      <div class=right>
+        <button class='btn btn-ghost btn-sm' data-demo='原型演示：已退出登录'>退出登录</button>
+        <div class=avatar>智</div>
+      </div>
+    </div>
+    <div class=content>
+      <div class='grid-2'>
+        <div class=card>
+          <div class=card-head><h3>基本资料</h3></div>
+          <div class=card-body>
+            <div class='flex' style=align-items:center;gap:16px;margin-bottom:16px>
+              <div class=avatar style='width:64px;height:64px;font-size:26px;border-radius:16px'>智</div>
+              <div><div style=font-size:16px;font-weight:700>智行同学</div><div class='small muted'>注册于 2026-10-01 · 用户名 zhixing2026</div></div>
+            </div>
+            <div class=field><label>昵称</label><input value='智行同学'></div>
+            <div class=field><label>邮箱</label><input value='zhixing@example.com'></div>
+            <div class=field><label>个性签名</label><input value='今天也要元气满满！'></div>
+            <button class='btn btn-primary btn-sm' data-demo='原型演示：资料已保存'>保存修改</button>
+          </div>
+        </div>
+        <div>
+          <div class=card>
+            <div class=card-head><h3>我的数据</h3></div>
+            <div class=card-body>
+              <div class=stat-grid style='grid-template-columns:1fr 1fr'>
+                <div class=stat-card><div class=label>会话数</div><div class=value>26</div></div>
+                <div class=stat-card><div class=label>消息数</div><div class=value>312</div></div>
+                <div class=stat-card><div class=label>工具调用</div><div class=value>89</div></div>
+                <div class=stat-card><div class=label>完成待办</div><div class=value>34</div></div>
+              </div>
+            </div>
+          </div>
+          <div class='card mt'>
+            <div class=card-head><h3>偏好设置</h3></div>
+            <div class=card-body>
+              <div class='flex' style=justify-content:space-between><span>默认对话模型</span><select class='btn btn-ghost btn-sm'><option>gpt-4o-mini</option><option>离线模式</option></select></div>
+              <div class='flex mt' style=justify-content:space-between><span>工具调用通道</span><select class='btn btn-ghost btn-sm'><option>MCP（stdio）</option><option>进程内直调</option></select></div>
+              <div class='flex mt' style=justify-content:space-between><span>接收截止提醒</span><input type=checkbox checked></div>
+              <button class='btn btn-primary btn-sm mt' data-demo='原型演示：偏好已保存'>保存设置</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id=toast></div>
+<script src=assets/app.js></script>
+</body>
+</html>

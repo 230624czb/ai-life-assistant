@@ -1,0 +1,57 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam componentStyle rectangle
+skinparam rectangle {
+  BackgroundColor #F4F8FF
+  BorderColor #3D6FB4
+}
+skinparam package {
+  BackgroundColor #FBFBF6
+  BorderColor #8A8A8A
+}
+skinparam database {
+  BackgroundColor #FFF6E5
+  BorderColor #C58B2A
+}
+skinparam cloud {
+  BackgroundColor #EEF7EE
+  BorderColor #4E8B4E
+}
+skinparam arrowColor #555555
+title 小智智能生活助理平台 —— 系统总体架构图
+
+rectangle "用户端（浏览器）\nVue3 + Element Plus 单页应用\n（前台应用 / 后台管理）" as FE
+rectangle "接入层\nNginx（静态资源 / 反向代理 / 负载均衡）" as NG
+
+package "应用层（Python FastAPI）" {
+  rectangle "表现层（REST API 控制器）\nAuthController / ChatController / TodoController\nNoteController / TravelController / AdminController" as API
+  rectangle "应用服务层\nAuthService / ChatService / TodoService\nNoteService / TravelService / UserService" as SVC
+}
+
+package "智能体核心层（AgentCore）" {
+  rectangle "对话后端 LLMBackend\nOpenAI Function Calling / 离线意图识别" as LLM
+  rectangle "工具调度\nToolRegistry（工具注册表） + MCPToolBridge（MCP 客户端桥）" as REG
+}
+
+rectangle "MCP 工具服务器（mcp_server）\n内置工具：天气 / 预报 / 出行 / 待办 / 计算 / 时间 / 笔记" as MCP
+
+package "基础设施层" {
+  database "MySQL 8.0\n业务数据存储" as DB
+  database "Redis\n会话缓存 / 限流 / 统计" as RDS
+}
+
+cloud "OpenAI API\n（大模型服务）" as OAI
+cloud "wttr.in\n（免费天气服务）" as WTT
+
+FE --> NG : HTTPS
+NG --> API : REST / SSE（流式）
+API --> SVC : 服务调用
+SVC --> LLM : 意图理解
+SVC --> REG : 工具调用
+REG --> MCP : MCP 协议（stdio）
+REG --> OAI : HTTPS API
+REG --> WTT : HTTPS API
+LLM --> OAI : HTTPS API
+SVC --> DB : SQLAlchemy（MySQL 协议）
+SVC --> RDS : 缓存读写
+@enduml

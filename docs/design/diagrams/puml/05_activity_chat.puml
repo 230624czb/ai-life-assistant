@@ -1,0 +1,37 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+title 活动图：AI 智能对话业务流程
+|用户|
+start
+:在对话页输入消息;
+:点击发送;
+|小智平台|
+:校验消息非空且未超长;
+if (输入合法?) then (否)
+  :返回“消息不合法”提示;
+  stop
+else (是)
+endif
+:ChatService 保存用户消息至 ai_message;
+:AgentCore.achat() 启动智能体循环;
+:LLMBackend 进行意图理解;
+while (需要调用工具? 且未超 5 轮) is (是)
+  :ToolRegistry 定位目标工具;
+  if (经 MCP?) then (是)
+    :MCPToolBridge 经 stdio 调用 MCP 工具服务器;
+  else (否)
+    :进程内直接调用工具;
+  endif
+  :工具执行并返回结果;
+  :写入 tool_call_log 调用日志;
+  :结果回填对话上下文;
+  :LLMBackend 再次理解并判断;
+endwhile (否)
+:生成自然语言最终回复;
+:保存助手消息至 ai_message;
+:经 SSE 流式返回前端;
+|用户|
+:查看回复;
+:继续对话或结束;
+stop
+@enduml

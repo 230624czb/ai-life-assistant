@@ -1,0 +1,105 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+skinparam linetype ortho
+title 小智平台数据库概念结构设计 —— 实体关系图（ER 图）
+
+entity "用户\nsys_user" as USER {
+  * user_id : BIGINT <<PK>>
+  --
+  username : VARCHAR(50) <<UQ>>
+  password_hash : VARCHAR(64)
+  nickname : VARCHAR(50)
+  status : TINYINT
+}
+
+entity "管理员\nsys_admin" as ADMIN {
+  * admin_id : BIGINT <<PK>>
+  --
+  username : VARCHAR(50) <<UQ>>
+  role_code : VARCHAR(20)
+  status : TINYINT
+}
+
+entity "会话\nai_conversation" as CONV {
+  * conversation_id : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK>>
+  title : VARCHAR(100)
+  model : VARCHAR(30)
+}
+
+entity "消息\nai_message" as MSG {
+  * message_id : BIGINT <<PK>>
+  --
+  * conversation_id : BIGINT <<FK>>
+  role : VARCHAR(10)
+  content : TEXT
+  tool_calls_json : JSON
+}
+
+entity "工具配置\ntool_config" as TOOLC {
+  * tool_id : BIGINT <<PK>>
+  --
+  tool_name : VARCHAR(50) <<UQ>>
+  endpoint_type : VARCHAR(10)
+  params_schema : JSON
+  enabled : TINYINT
+}
+
+entity "工具调用日志\ntool_call_log" as TCALL {
+  * log_id : BIGINT <<PK>>
+  --
+  * message_id : BIGINT <<FK>>
+  * tool_id : BIGINT <<FK>>
+  request_params : JSON
+  response_text : TEXT
+  status : TINYINT
+  duration_ms : INT
+}
+
+entity "待办\ntodo_item" as TODO {
+  * todo_id : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK>>
+  title : VARCHAR(200)
+  due_date : DATE
+  status : TINYINT
+}
+
+entity "笔记\nuser_note" as NOTE {
+  * note_id : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK>>
+  title : VARCHAR(200)
+  content : MEDIUMTEXT
+  tags : VARCHAR(200)
+}
+
+entity "出行计划\ntravel_plan" as PLAN {
+  * plan_id : BIGINT <<PK>>
+  --
+  * user_id : BIGINT <<FK>>
+  city : VARCHAR(50)
+  days : TINYINT
+  plan_content : TEXT
+}
+
+entity "操作日志\nsys_operation_log" as OPLOG {
+  * op_id : BIGINT <<PK>>
+  --
+  admin_id : BIGINT
+  action : VARCHAR(50)
+  detail : JSON
+  ip : VARCHAR(45)
+}
+
+USER ||--o{ CONV : 发起
+CONV ||--o{ MSG : 包含
+MSG ||--o{ TCALL : 产生
+TOOLC ||--o{ TCALL : 被调用
+USER ||--o{ TODO : 拥有
+USER ||--o{ NOTE : 拥有
+USER ||--o{ PLAN : 生成
+ADMIN ||--o{ OPLOG : 产生
+ADMIN ||--o{ TOOLC : 维护
+@enduml

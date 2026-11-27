@@ -1,0 +1,35 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+title 时序图：AI 智能对话与工具调用流程
+actor 用户 as User
+participant "ChatPage\n(Vue 前端)" as Page
+participant "ChatController\n(FastAPI)" as Ctrl
+participant "ChatService" as Svc
+participant "AgentCore" as Core
+participant "OpenAIBackend" as LLM
+participant "MCPToolBridge" as Bridge
+participant "MCP 工具服务器\n(子进程)" as MCP
+database "MySQL" as DB
+
+User -> Page : 输入“查一下杭州的天气”并发送
+Page -> Ctrl : POST /api/chat/completions（SSE 流式）
+Ctrl -> Svc : chat(userId, text)
+Svc -> DB : 保存用户消息（ai_message）
+Svc -> Core : achat(text)
+Core -> LLM : think(text, tools, execute)
+LLM -> LLM : chat.completions.create（Function Calling）
+LLM --> Core : tool_calls: get_weather{city:"杭州"}
+Core -> Bridge : call_tool("get_weather", args)
+Bridge -> MCP : MCP JSON-RPC tools/call（stdio）
+MCP -> MCP : 调用工具层 get_weather
+MCP --> Bridge : 天气结果文本
+Bridge --> Core : 工具执行结果
+Core -> DB : 记录 tool_call_log
+Core -> LLM : 回填 tool 消息，继续推理
+LLM --> Core : 最终自然语言回复
+Core --> Svc : 回复文本
+Svc -> DB : 保存助手消息（ai_message）
+Svc --> Ctrl : 返回回复
+Ctrl --> Page : SSE 推送
+Page --> User : 展示“杭州 当前天气：……”
+@enduml

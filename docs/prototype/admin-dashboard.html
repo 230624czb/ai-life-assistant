@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+<title>数据看板 · 后台管理</title>
+<link rel=stylesheet href=assets/style.css>
+</head>
+<body data-page=admin-dashboard>
+<div class=app>
+  <aside class=sidebar>
+    <div class=logo><div class=mark>🛡️</div><div class=name>小智后台管理<small>Admin Console</small></div></div>
+    <nav class=nav>
+      <div class=group>管理端导航</div>
+      <a href=admin-dashboard.html data-page=admin-dashboard><span class=icon>📊</span>数据看板</a>
+      <a href=admin-users.html data-page=admin-users><span class=icon>👥</span>用户管理</a>
+      <a href=admin-tools.html data-page=admin-tools><span class=icon>🔧</span>工具与 MCP</a>
+      <a href=admin-logs.html data-page=admin-logs><span class=icon>📋</span>日志审计</a>
+      <div class=group>其他</div>
+      <a href=user-chat.html data-page=chat><span class=icon>💬</span>返回前台</a>
+      <a href=index.html data-page=index><span class=icon>🏠</span>原型总览</a>
+    </nav>
+    <div class=foot>原型设计 · 智行小组<br>第二次团队作业</div>
+  </aside>
+
+  <div class=main>
+    <div class=topbar>
+      <div class=title>数据看板</div>
+      <div class=right><span class='small muted'>2026-11-27 · 最近 7 天</span><div class=avatar>A</div></div>
+    </div>
+    <div class=content>
+      <div class=stat-grid>
+        <div class=stat-card><div class=label>注册用户</div><div class=value>1,286</div><div class='trend up'>较上周 +12.4%</div></div>
+        <div class=stat-card><div class=label>今日对话数</div><div class=value>356</div><div class='trend up'>较昨日 +8.1%</div></div>
+        <div class=stat-card><div class=label>工具调用次数</div><div class=value>1,892</div><div class='trend up'>成功率 98.6%</div></div>
+        <div class=stat-card><div class=label>活跃用户（DAU）</div><div class=value>219</div><div class='trend down'>较上周 -2.3%</div></div>
+      </div>
+
+      <div class='chart-row mt'>
+        <div class=card>
+          <div class=card-head><h3>近 7 天工具调用趋势</h3></div>
+          <div class=card-body>
+            <div class=bars>
+              <div class=bar style='height:45%'><span>132</span></div>
+              <div class=bar style='height:60%'><span>187</span></div>
+              <div class=bar style='height:52%'><span>164</span></div>
+              <div class=bar style='height:78%'><span>256</span></div>
+              <div class=bar style='height:90%'><span>310</span></div>
+              <div class=bar style='height:68%'><span>221</span></div>
+              <div class=bar style='height:100%'><span>356</span></div>
+            </div>
+            <div class=x><em>11-21</em><em>11-22</em><em>11-23</em><em>11-24</em><em>11-25</em><em>11-26</em><em>11-27</em></div>
+          </div>
+        </div>
+        <div class=card>
+          <div class=card-head><h3>工具调用占比</h3></div>
+          <div class=card-body>
+            <p>🌤️ 天气查询 <span class=muted>42%</span></p>
+            <p class=mt>✅ 待办管理 <span class=muted>24%</span></p>
+            <p class=mt>✈️ 出行规划 <span class=muted>18%</span></p>
+            <p class=mt>🧮 计算器 <span class=muted>10%</span></p>
+            <p class=mt>📝 笔记 <span class=muted>6%</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class='card mt'>
+        <div class=card-head><h3>系统状态</h3></div>
+        <div class=card-body>
+          <div class=grid-3>
+            <div class=stat-card><div class=label>FastAPI 服务</div><div class=value style=color:var(--success)>正常</div></div>
+            <div class=stat-card><div class=label>MCP 工具服务器</div><div class=value style=color:var(--success)>在线 · 11 工具</div></div>
+            <div class=stat-card><div class=label>MySQL / Redis</div><div class=value style=color:var(--success)>连接正常</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id=toast></div>
+<script src=assets/app.js></script>
+</body>
+</html>

@@ -131,6 +131,13 @@ ai-life-assistant/
 - 天气数据来自 wttr.in，偶有波动，属正常现象；
 - MCP 集成使用 mcp SDK 2.x 的 MCPServer API。
 
+## 第二次团队作业：设计文档与原型
+
+- 高保真可点击原型（前台 + 后台共 11 屏）：https://230624czb.github.io/ai-life-assistant/prototype/
+- 《智行小组_系统设计说明书》：docs/design/智行小组_系统设计说明书.pdf
+- 《智行小组_数据库设计说明书》：docs/design/智行小组_数据库设计说明书.pdf
+- 全部设计图（用例图 / 活动图 / 类图 / 时序图 / 协作图 / ER 图 / 部署图）：docs/design/diagrams/
+
 ## 后续扩展
 
 - 接入向量数据库做长期记忆与 RAG；

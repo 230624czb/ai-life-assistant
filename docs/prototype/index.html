@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+<title>小智智能生活助理平台 · 原型总览</title>
+<link rel=stylesheet href=assets/style.css>
+</head>
+<body data-page=index>
+<div class=app>
+  <aside class=sidebar>
+    <div class=logo><div class=mark>🤖</div><div class=name>小智生活助理<small>SmartLife Assistant</small></div></div>
+    <nav class=nav>
+      <div class=group>前台应用</div>
+      <a href=user-chat.html data-page=chat><span class=icon>💬</span>AI 智能对话</a>
+      <a href=user-todos.html data-page=todos><span class=icon>✅</span>待办管理</a>
+      <a href=user-notes.html data-page=notes><span class=icon>📝</span>笔记管理</a>
+      <a href=user-travel.html data-page=travel><span class=icon>✈️</span>出行规划</a>
+      <a href=user-profile.html data-page=profile><span class=icon>👤</span>个人中心</a>
+      <div class=group>管理后台</div>
+      <a href=admin-login.html data-page=admin-login><span class=icon>🔐</span>后台管理</a>
+      <div class=group>其他</div>
+      <a href=index.html data-page=index><span class=icon>🏠</span>原型总览</a>
+    </nav>
+    <div class=foot>原型设计 · 智行小组<br>第二次团队作业</div>
+  </aside>
+
+  <div class=main>
+    <div class=topbar>
+      <div class=title>原型总览</div>
+      <div class=right><span class=muted small>高保真可点击原型 · 在线预览版</span><div class=avatar>智</div></div>
+    </div>
+    <div class=content>
+      <div class=hero>
+        <h1>小智智能生活助理平台</h1>
+        <p>一个「能说会做」的 AI 智能体应用：自然语言对话 + 工具调用（MCP）。<br>
+        本原型包含前台应用（用户端）与后台管理（管理端）共 11 个页面，全部可点击交互。</p>
+      </div>
+
+      <div class=section-title>🟦 前台应用（用户端）</div>
+      <div class=page-grid>
+        <div class=page-tile><div class=big>💬</div><h4>AI 智能对话</h4><p>自然语言交互，支持天气查询、待办添加、计算、笔记等工具调用，展示工具调用过程卡片。</p><a href=user-chat.html>进入页面 →</a></div>
+        <div class=page-tile><div class=big>✅</div><h4>待办管理</h4><p>待办列表、新增待办、完成标记、截止时间与优先级管理，数据持久化到本地 JSON。</p><a href=user-todos.html>进入页面 →</a></div>
+        <div class=page-tile><div class=big>📝</div><h4>笔记管理</h4><p>Markdown 笔记编辑、标签检索、笔记列表，支持 AI 对话中一键记笔记。</p><a href=user-notes.html>进入页面 →</a></div>
+        <div class=page-tile><div class=big>✈️</div><h4>出行规划</h4><p>输入目的地与天数，基于实时天气预报自动生成出行计划与穿衣建议。</p><a href=user-travel.html>进入页面 →</a></div>
+        <div class=page-tile><div class=big>👤</div><h4>个人中心</h4><p>个人资料维护、会话与消息量统计、偏好设置、账号安全。</p><a href=user-profile.html>进入页面 →</a></div>
+        <div class=page-tile><div class=big>🔑</div><h4>登录 / 注册</h4><p>账号密码登录、注册切换、找回密码入口，JWT 统一认证。</p><a href=user-login.html>进入页面 →</a></div>
+      </div>
+
+      <div class=section-title>🟧 后台管理（管理端）</div>
+      <div class=page-grid>
+        <div class=page-tile><div class=big>🔐</div><h4>管理员登录</h4><p>独立后台入口，角色权限（RBAC）校验。</p><a href=admin-login.html>进入页面 →</a></div>
+        <div class=page-tile><div class=big>📊</div><h4>数据看板</h4><p>用户增长、活跃度、工具调用量、待办完成率等核心指标可视化。</p><a href=admin-dashboard.html>进入页面 →</a></div>
+        <div class=page-tile><div class=big>👥</div><h4>用户管理</h4><p>用户列表查询、启用/禁用、详情查看与导出。</p><a href=admin-users.html>进入页面 →</a></div>
+        <div class=page-tile><div class=big>🔧</div><h4>工具与 MCP 管理</h4><p>内置工具启停、MCP 服务器接入配置、参数 Schema 管理。</p><a href=admin-tools.html>进入页面 →</a></div>
+        <div class=page-tile><div class=big>📋</div><h4>日志审计</h4><p>对话记录、工具调用日志、操作日志多维筛选查询。</p><a href=admin-logs.html>进入页面 →</a></div>
+      </div>
+
+      <div class=section-title>📐 设计规范摘要</div>
+      <div class=card><div class=card-body>
+        <p class=small muted>主色 #4F6EF7 · 背景 #F4F6FB · 圆角 12px · 字体 Microsoft YaHei；</p>
+        <p class='small muted mt'>交互规则：所有按钮、卡片、列表项均可点击，点击后出现 Toast 提示演示交互结果；</p>
+        <p class='small muted'>页面跳转：侧边栏全局导航 + 页面内链接；登录后自动跳转主界面。</p>
+      </div></div>
+    </div>
+  </div>
+</div>
+<div id=toast></div>
+<script src=assets/app.js></script>
+</body>
+</html>

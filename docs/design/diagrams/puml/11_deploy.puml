@@ -1,0 +1,30 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei"
+title 系统部署图
+
+node "用户终端" {
+  artifact "浏览器\n（Chrome / Edge）" as browser
+}
+
+node "应用服务器（Linux）" {
+  node "Nginx" as nginx
+  node "FastAPI 应用\n（uvicorn 多进程）" as app
+  node "MCP 工具服务器\n（python 子进程）" as mcp
+}
+
+node "数据服务器" {
+  database "MySQL 8.0\n（主从）" as mysql
+  database "Redis 7\n（缓存/会话）" as redis
+}
+
+cloud "OpenAI API" as openai
+cloud "wttr.in 天气服务" as wttr
+
+browser --> nginx : HTTPS 443
+nginx --> app : HTTP 8000（反向代理）
+app --> mcp : MCP 协议（stdio）
+app --> openai : HTTPS（API Key）
+app --> wttr : HTTPS
+app --> mysql : TCP 3306（MySQL 协议）
+app --> redis : TCP 6379
+@enduml

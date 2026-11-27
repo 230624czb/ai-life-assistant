@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+<meta charset=UTF-8>
+<meta name=viewport content='width=device-width, initial-scale=1'>
+<title>AI 智能对话 · 小智智能生活助理平台</title>
+<link rel=stylesheet href=assets/style.css>
+</head>
+<body data-page=chat>
+<div class=app>
+  <aside class=sidebar>
+    <div class=logo><div class=mark>🤖</div><div class=name>小智生活助理<small>SmartLife Assistant</small></div></div>
+    <nav class=nav>
+      <div class=group>前台应用</div>
+      <a href=user-chat.html data-page=chat><span class=icon>💬</span>AI 智能对话</a>
+      <a href=user-todos.html data-page=todos><span class=icon>✅</span>待办管理</a>
+      <a href=user-notes.html data-page=notes><span class=icon>📝</span>笔记管理</a>
+      <a href=user-travel.html data-page=travel><span class=icon>✈️</span>出行规划</a>
+      <a href=user-profile.html data-page=profile><span class=icon>👤</span>个人中心</a>
+      <div class=group>管理后台</div>
+      <a href=admin-login.html data-page=admin-login><span class=icon>🔐</span>后台管理</a>
+      <div class=group>其他</div>
+      <a href=index.html data-page=index><span class=icon>🏠</span>原型总览</a>
+    </nav>
+    <div class=foot>原型设计 · 智行小组<br>第二次团队作业</div>
+  </aside>
+
+  <div class=main>
+    <div class=topbar>
+      <div class=title>AI 智能对话</div>
+      <div class=right>
+        <button class='btn btn-ghost btn-sm' data-demo='原型演示：创建新会话'>＋ 新会话</button>
+        <button class='btn btn-ghost btn-sm' data-demo='原型演示：导出当前会话'>导出</button>
+        <div class=avatar>智</div>
+      </div>
+    </div>
+
+    <div class=content style=max-width:100%>
+      <div class='grid-2' style='grid-template-columns:260px 1fr;align-items:stretch'>
+        <div class=card>
+          <div class=card-head><h3>历史会话</h3></div>
+          <div class='card-body np'>
+            <div class='list-item conv-item active'><span class=icon>💬</span><div><div class=title>杭州天气与出行计划</div><div class='small muted'>今天 14:20</div></div></div>
+            <div class='list-item conv-item'><span class=icon>✅</span><div><div class=title>本周待办整理</div><div class='small muted'>昨天 20:03</div></div></div>
+            <div class='list-item conv-item'><span class=icon>📝</span><div><div class=title>软件工程笔记</div><div class='small muted'>11-25 09:41</div></div></div>
+            <div class='list-item conv-item'><span class=icon>🧮</span><div><div class=title>课程设计计算</div><div class='small muted'>11-24 22:17</div></div></div>
+          </div>
+        </div>
+
+        <div class='card chat-box'>
+          <div class=chips>
+            <button class=chip>查一下杭州的天气</button>
+            <button class=chip>添加待办：晚上复习软件工程</button>
+            <button class=chip>计算 356 × 24 + 1000</button>
+            <button class=chip>帮我做一个杭州 3 天的出行计划</button>
+          </div>
+          <div class=chat-scroll id=chat-scroll>
+            <div class='bubble user'>你好呀，介绍一下你自己吧</div>
+            <div class='bubble ai'>你好呀，我是小智，你的 AI 生活助理～ 我会查天气、做行程、管待办、算算术、记笔记。试试对我说“查一下杭州的天气”吧！</div>
+            <div class='bubble user'>查一下杭州的天气</div>
+            <div class=tool-card>🔧 工具调用：<b>get_weather(city=杭州)</b> —— 经 MCP 工具服务器执行，耗时 320ms</div>
+            <div class='bubble ai'>已为你查到天气：杭州当前天气 Sunny，气温 20℃（体感 19℃），湿度 42%，风速 5 km/h。</div>
+          </div>
+          <div class=chat-input>
+            <input id=chat-input placeholder='输入消息，Enter 发送，例如：帮我做杭州 3 天的出行计划'>
+            <button class='btn btn-primary' id=send-btn>发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id=toast></div>
+<script src=assets/app.js></script>
+</body>
+</html>
